@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sir Abdul Rehman – Commerce Specialist & Global Educator</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        royalBlue: '#0A192F',
+                        surfaceDark: '#112240',
+                        brandBlue: '#2563EB',
+                        cyanHighlight: '#0EA5E9',
+                        tealAccent: '#14B8A6',
+                        emeraldAccent: '#059669',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts for enhanced typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+    <script>
+        // Check local storage for dark mode preference on load
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 font-sans antialiased selection:bg-cyanHighlight selection:text-white transition-colors duration-300">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="bg-royalBlue/90 dark:bg-slate-900/95 backdrop-blur-xl text-white sticky top-0 z-50 border-b border-slate-700/50 dark:border-slate-800 shadow-2xl transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo & Title -->
+            <a href="#" onclick="switchView('home')" class="flex items-center space-x-3.5 group">
+                <div class="bg-gradient-to-tr from-cyanHighlight to-brandBlue text-white font-extrabold px-3.5 py-2 rounded-xl text-lg shadow-lg shadow-cyanHighlight/20 tracking-wider group-hover:scale-105 transition duration-300">AR</div>
+                <div>
+                    <span class="text-base sm:text-xl font-bold tracking-tight text-white group-hover:text-cyanHighlight transition duration-300">Sir Abdul Rehman</span>
+                    <span class="block text-[11px] sm:text-xs text-cyanHighlight font-medium tracking-wide">AR Study Hub | Commerce Specialist</span>
+                </div>
+            </a>
+            
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center space-x-1 text-sm font-medium tracking-wide text-slate-300 bg-white/5 border border-white/10 px-3 py-1.5 rounded-2xl backdrop-blur-md shadow-inner">
+                <a href="#about" onclick="switchView('home')" class="px-4 py-2 rounded-xl hover:bg-cyanHighlight/10 hover:text-cyanHighlight transition duration-200">About</a>
+                <a href="#" onclick="switchView('experience')" class="px-4 py-2 rounded-xl hover:bg-cyanHighlight/10 hover:text-cyanHighlight transition duration-200">Experience</a>
+                <a href="#" onclick="switchView('global')" class="px-4 py-2 rounded-xl hover:bg-cyanHighlight/10 hover:text-cyanHighlight transition duration-200">Global Hub</a>
+                <a href="#" onclick="switchView('subjects')" class="px-4 py-2 rounded-xl hover:bg-cyanHighlight/10 hover:text-cyanHighlight transition duration-200">Subjects</a>
+                <a href="#" onclick="switchView('home-tuition')" class="px-4 py-2 rounded-xl hover:bg-cyanHighlight/10 hover:text-cyanHighlight transition duration-200">Home Tuition</a>
+                <a href="#" onclick="switchView('resources')" class="px-4 py-2 rounded-xl hover:bg-cyanHighlight/10 hover:text-cyanHighlight transition duration-200">Resources</a>
+            </nav>
+
+            <!-- Right Actions -->
+            <div class="flex items-center space-x-3 sm:space-x-4">
+                <!-- Dark Mode Toggle Button -->
+                <button id="dark-mode-toggle" onclick="toggleDarkMode()" aria-label="Toggle Dark Mode" class="text-slate-300 hover:text-cyanHighlight focus:outline-none p-2.5 rounded-xl bg-white/5 border border-white/10 transition shadow-sm">
+                    <i class="fas fa-moon dark:hidden text-lg"></i>
+                    <i class="fas fa-sun hidden dark:block text-cyanHighlight text-lg"></i>
+                </button>
+
+                <a href="https://wa.me/923349826140" target="_blank" class="hidden sm:flex items-center bg-gradient-to-r from-emeraldAccent to-teal-600 text-white px-4 sm:px-5 py-2.5 rounded-xl font-semibold text-sm hover:opacity-95 transition duration-200 shadow-lg shadow-emeraldAccent/20 hover:scale-[1.02]">
+                    <i class="fab fa-whatsapp mr-2 text-lg"></i> +92 334 9826140
+                </a>
+                
+                <!-- Mobile Menu Button -->
+                <button id="menu-btn" class="lg:hidden text-slate-300 hover:text-cyanHighlight focus:outline-none p-2.5 rounded-xl bg-white/5 border border-white/10 transition">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-royalBlue/98 dark:bg-slate-900/98 border-b border-slate-800 px-6 py-6 space-y-4 backdrop-blur-2xl shadow-2xl">
+            <nav class="flex flex-col space-y-2 text-base font-medium">
+                <a href="#about" onclick="switchView('home'); toggleMobileMenu();" class="mobile-link px-4 py-3 rounded-xl hover:bg-white/5 hover:text-cyanHighlight transition">About</a>
+                <a href="#" onclick="switchView('experience'); toggleMobileMenu();" class="mobile-link px-4 py-3 rounded-xl hover:bg-white/5 hover:text-cyanHighlight transition">Experience</a>
+                <a href="#" onclick="switchView('global'); toggleMobileMenu();" class="mobile-link px-4 py-3 rounded-xl hover:bg-white/5 hover:text-cyanHighlight transition">Global Hub</a>
+                <a href="#" onclick="switchView('subjects'); toggleMobileMenu();" class="mobile-link px-4 py-3 rounded-xl hover:bg-white/5 hover:text-cyanHighlight transition">Subjects</a>
+                <a href="#" onclick="switchView('home-tuition'); toggleMobileMenu();" class="mobile-link px-4 py-3 rounded-xl hover:bg-white/5 hover:text-cyanHighlight transition">Home Tuition</a>
+                <a href="#" onclick="switchView('resources'); toggleMobileMenu();" class="mobile-link px-4 py-3 rounded-xl hover:bg-white/5 hover:text-cyanHighlight transition">Resources</a>
+            </nav>
+            <div class="pt-4 border-t border-slate-800 flex flex-col space-y-3">
+                <a href="https://wa.me/923349826140" target="_blank" class="flex items-center justify-center bg-emeraldAccent text-white px-5 py-3 rounded-xl font-semibold text-sm shadow-md">
+                    <i class="fab fa-whatsapp mr-2 text-lg"></i> +92 334 9826140
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= HOME VIEW ================= -->
+    <div id="home-view">
+        <!-- HERO SECTION -->
+        <section class="bg-gradient-to-br from-royalBlue via-surfaceDark to-royalBlue dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 text-white py-20 sm:py-24 lg:py-32 relative overflow-hidden">
+            <!-- Decorative Glow Background Elements -->
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] sm:w-[600px] h-[400px] sm:h-[600px] bg-cyanHighlight/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center bg-white/5 border border-white/10 backdrop-blur-md text-cyanHighlight px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase shadow-inner">
+                        <span class="w-2 h-2 rounded-full bg-emeraldAccent mr-2.5 animate-pulse"></span> 12+ Years Local & Global Experience
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] text-white">
+                        Commerce Specialist & <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyanHighlight to-tealAccent">Global Educator</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+                        Empowering students across Pakistan, Gulf Countries (Qatar, Saudi Arabia/Jeddah, UAE, Oman, Kuwait), and the UK with elite mastery in Accounting, Economics, and Business Studies.
+                    </p>
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#register" class="bg-cyanHighlight text-royalBlue font-bold px-7 sm:px-8 py-3.5 sm:py-4 rounded-xl shadow-xl hover:bg-sky-400 transition duration-200 text-sm sm:text-base flex items-center group">
+                            Book a Live Session <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i>
+                        </a>
+                        <a href="https://wa.me/923349826140" target="_blank" class="border border-white/20 bg-white/5 backdrop-blur-md text-white font-semibold px-7 sm:px-8 py-3.5 sm:py-4 rounded-xl hover:bg-white/10 transition duration-200 text-sm sm:text-base flex items-center">
+                            <i class="fab fa-whatsapp mr-2 text-cyanHighlight text-lg"></i> Direct WhatsApp
+                        </a>
+                    </div>
+                    
+                    <!-- Stat Badges -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-8 border-t border-slate-800">
+                        <div class="bg-white/5 p-3 sm:p-4 rounded-2xl border border-white/10 backdrop-blur-sm">
+                            <span class="block text-xl sm:text-2xl lg:text-3xl text-cyanHighlight font-bold">12+</span>
+                            <span class="text-[10px] sm:text-xs text-slate-400 font-medium tracking-wide uppercase mt-1 block">Years Experience</span>
+                        </div>
+                        <div class="bg-white/5 p-3 sm:p-4 rounded-2xl border border-white/10 backdrop-blur-sm">
+                            <span class="block text-xl sm:text-2xl lg:text-3xl text-cyanHighlight font-bold">1,000+</span>
+                            <span class="text-[10px] sm:text-xs text-slate-400 font-medium tracking-wide uppercase mt-1 block">Students Coached</span>
+                        </div>
+                        <div class="bg-white/5 p-3 sm:p-4 rounded-2xl border border-white/10 backdrop-blur-sm">
+                            <span class="block text-xl sm:text-2xl lg:text-3xl text-cyanHighlight font-bold">Global</span>
+                            <span class="text-[10px] sm:text-xs text-slate-400 font-medium tracking-wide uppercase mt-1 block">GCC & UK Reach</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CEO Image Column -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-64 sm:w-80 lg:w-[380px] rounded-3xl p-3 bg-gradient-to-b from-cyanHighlight/30 via-royalBlue to-tealAccent/30 shadow-2xl backdrop-blur-xl border border-slate-700 group">
+                        <div class="overflow-hidden rounded-2xl shadow-2xl">
+                            <img src="abdur rehman pic.jpeg" alt="Sir Abdul Rehman Dastoor - CEO & Lead Educator" class="w-full h-[380px] sm:h-[440px] object-cover group-hover:scale-105 transition duration-500">
+                        </div>
+                        <div class="absolute bottom-6 left-6 right-6 bg-royalBlue/95 backdrop-blur-md p-4 rounded-2xl text-center border border-slate-700 shadow-xl">
+                            <h3 class="font-bold text-white text-sm sm:text-base tracking-wide">Sir Abdul Rehman Dastoor</h3>
+                            <p class="text-xs text-cyanHighlight font-medium mt-0.5">Founder, AR Study Hub</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION & CREDENTIALS (Revamped for Formal & Aesthetic Appeal) -->
+        <section id="about" class="py-20 sm:py-28 bg-slate-50 dark:bg-slate-950 relative transition-colors duration-300">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header -->
+                <div class="text-center max-w-3xl mx-auto space-y-4 mb-16 sm:mb-20">
+                    <div class="inline-flex items-center space-x-2 bg-brandBlue/10 dark:bg-cyanHighlight/10 text-brandBlue dark:text-cyanHighlight px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase border border-brandBlue/20 dark:border-cyanHighlight/20 shadow-sm">
+                        <i class="fas fa-user-tie"></i> <span>Professional Background</span>
+                    </div>
+                    <h2 class="text-3xl font-extrabold text-royalBlue dark:text-white sm:text-4xl tracking-tight">Educator Profile & Career Journey</h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed">
+                        A distinguished academic and financial career fusing rigorous corporate advisory expertise with elite pedagogical instruction across premier international institutions.
+                    </p>
+                </div>
+
+                <!-- Executive Bio Layout -->
+                <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-8 sm:p-12 shadow-xl mb-12 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-cyanHighlight/5 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-8 space-y-5">
+                            <span class="text-xs font-extrabold text-cyanHighlight uppercase tracking-widest block">Executive Summary</span>
+                            <h3 class="text-2xl sm:text-3xl font-bold text-royalBlue dark:text-white leading-tight">Mastery in Commerce Pedagogy & Financial Strategy</h3>
+                            <p class="text-slate-600 dark:text-slate-300 text-base leading-relaxed">
+                                Led by <strong>Sir Abdul Rehman Dastoor</strong>, AR Study Hub stands as a premier center of excellence for commerce education. With an academic foundation featuring a Bachelor of Science and M.phil accountancy and finance and extensive senior faculty tenure at elite campuses such as <strong>Beaconhouse School System</strong>, <strong>LACAS</strong>, and <strong>Punjab Group of Colleges (PGC)</strong>, our methodology bridges theoretical financial rigour with practical industry insights derived from corporate accounting experience.
+                            </p>
+                            <div class="flex flex-wrap gap-4 pt-2">
+                                <div class="flex items-center space-x-2 bg-slate-100 dark:bg-slate-800/80 px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-300">
+                                    <i class="fas fa-check-circle text-cyanHighlight"></i> <span>M.phil accountancy</span>
+                                </div>
+                                <div class="flex items-center space-x-2 bg-slate-100 dark:bg-slate-800/80 px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-300">
+                                    <i class="fas fa-check-circle text-cyanHighlight"></i> <span>Corporate Accounting Veteran</span>
+                                </div>
+                                <div class="flex items-center space-x-2 bg-slate-100 dark:bg-slate-800/80 px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-300">
+                                    <i class="fas fa-check-circle text-cyanHighlight"></i> <span>CAIE & Edexcel Specialist</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-4 bg-gradient-to-br from-royalBlue to-surfaceDark dark:from-slate-950 dark:to-slate-900 p-8 rounded-2xl text-white border border-slate-700/50 shadow-inner space-y-4">
+                            <div class="w-12 h-12 bg-cyanHighlight/20 text-cyanHighlight rounded-xl flex items-center justify-center text-xl font-bold">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <h4 class="font-bold text-lg">Distinction Standard</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Dedicated to instilling analytical clarity, structured problem-solving, and examiner-standard precision in every candidate.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Credential Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-none hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 relative group overflow-hidden">
+                        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-cyanHighlight to-brandBlue"></div>
+                        <div class="w-14 h-14 bg-cyanHighlight/10 text-brandBlue dark:text-cyanHighlight rounded-2xl flex items-center justify-center text-2xl font-bold mb-6 group-hover:scale-110 transition duration-300">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-royalBlue dark:text-white mb-3">Academic Excellence</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                            Holds a Bachelor of Science M.phil accountancy and finance with specialized mastery in Accounting and Finance.
+                        </p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-none hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 relative group overflow-hidden">
+                        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brandBlue to-tealAccent"></div>
+                        <div class="w-14 h-14 bg-cyanHighlight/10 text-brandBlue dark:text-cyanHighlight rounded-2xl flex items-center justify-center text-2xl font-bold mb-6 group-hover:scale-110 transition duration-300">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-royalBlue dark:text-white mb-3">Elite Institutions</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                            Taught at high-tier Pakistani campuses including Beaconhouse School System, LACAS, and Punjab Group of Colleges (PGC).
+                        </p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-none hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 relative group overflow-hidden">
+                        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-tealAccent to-emeraldAccent"></div>
+                        <div class="w-14 h-14 bg-cyanHighlight/10 text-brandBlue dark:text-cyanHighlight rounded-2xl flex items-center justify-center text-2xl font-bold mb-6 group-hover:scale-110 transition duration-300">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-royalBlue dark:text-white mb-3">Corporate Roots</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                            Served as Senior Corporate Accountant managing general ledgers, tax compliance, and financial reporting.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPECIALIZED COMMERCE SUBJECTS (Preview Grid) -->
+        <section id="courses" class="py-20 sm:py-24 bg-white dark:bg-slate-900 relative transition-colors duration-300">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                    <div class="inline-flex items-center space-x-2 bg-brandBlue/10 dark:bg-cyanHighlight/10 text-brandBlue dark:text-cyanHighlight px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase border border-brandBlue/20 dark:border-cyanHighlight/20 shadow-sm">
+                        <i class="fas fa-graduation-cap"></i> <span>Curriculum Overview</span>
+                    </div>
+                    <h2 class="text-3xl font-extrabold text-royalBlue dark:text-white sm:text-4xl tracking-tight">Specialized Commerce Subjects</h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed">Comprehensive curriculum coverage meticulously designed for distinction-level academic results across international boards.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                    <!-- Subject 1 -->
+                    <div class="bg-slate-50 dark:bg-slate-950 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-brandBlue dark:hover:border-cyanHighlight hover:shadow-xl transition-all duration-300 text-center group cursor-pointer flex flex-col justify-between relative overflow-hidden" onclick="switchView('subjects')">
+                        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyanHighlight to-brandBlue opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <div>
+                            <div class="w-12 h-12 mx-auto bg-brandBlue/10 dark:bg-cyanHighlight/10 text-brandBlue dark:text-cyanHighlight rounded-xl flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition duration-300 shadow-sm">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <h4 class="font-bold text-royalBlue dark:text-white text-sm mb-1">Financial Accounting</h4>
+                        </div>
+                        <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-3 block">O / A Levels</span>
+                    </div>
+
+                    <!-- Subject 2 -->
+                    <div class="bg-slate-50 dark:bg-slate-950 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-brandBlue dark:hover:border-cyanHighlight hover:shadow-xl transition-all duration-300 text-center group cursor-pointer flex flex-col justify-between relative overflow-hidden" onclick="switchView('subjects')">
+                        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyanHighlight to-brandBlue opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <div>
+                            <div class="w-12 h-12 mx-auto bg-brandBlue/10 dark:bg-cyanHighlight/10 text-brandBlue dark:text-cyanHighlight rounded-xl flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition duration-300 shadow-sm">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <h4 class="font-bold text-royalBlue dark:text-white text-sm mb-1">Principles of Accounting</h4>
+                        </div>
+                        <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-3 block">Foundation</span>
+                    </div>
+
+                    <!-- Subject 3 -->
+                    <div class="bg-slate-50 dark:bg-slate-950 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-brandBlue dark:hover:border-cyanHighlight hover:shadow-xl transition-all duration-300 text-center group cursor-pointer flex flex-col justify-between relative overflow-hidden" onclick="switchView('subjects')">
+                        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyanHighlight to-brandBlue opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <div>
+                            <div class="w-12 h-12 mx-auto bg-brandBlue/10 dark:bg-cyanHighlight/10 text-brandBlue dark:text-cyanHighlight rounded-xl flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition duration-300 shadow-sm">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h4 class="font-bold text-royalBlue dark:text-white text-sm mb-1">Business Studies</h4>
+                        </div>
+                        <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-3 block">Management</span>
+                    </div>
+
+                    <!-- Subject 4 -->
+                    <div class="bg-slate-50 dark:bg-slate-950 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-brandBlue dark:hover:border-cyanHighlight hover:shadow-xl transition-all duration-300 text-center group cursor-pointer flex flex-col justify-between relative overflow-hidden" onclick="switchView('subjects')">
+                        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyanHighlight to-brandBlue opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <div>
+                            <div class="w-12 h-12 mx-auto bg-brandBlue/10 dark:bg-cyanHighlight/10 text-brandBlue dark:text-cyanHighlight rounded-xl flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition duration-300 shadow-sm">
+                                <i class="fas fa-coins"></i>
+                            </div>
+                            <h4 class="font-bold text-royalBlue dark:text-white text-sm mb-1">Micro & Macro Economics</h4>
+                        </div>
+                        <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-3 block">Theory & Policy</span>
+                    </div>
+
+                    <!-- Subject 5 -->
+                    <div class="bg-slate-50 dark:bg-slate-950 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-brandBlue dark:hover:border-cyanHighlight hover:shadow-xl transition-all duration-300 text-center group cursor-pointer flex flex-col justify-between relative overflow-hidden" onclick="switchView('subjects')">
+                        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyanHighlight to-brandBlue opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <div>
+                            <div class="w-12 h-12 mx-auto bg-brandBlue/10 dark:bg-cyanHighlight/10 text-brandBlue dark:text-cyanHighlight rounded-xl flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition duration-300 shadow-sm">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <h4 class="font-bold text-royalBlue dark:text-white text-sm mb-1">Commerce & Banking</h4>
+                        </div>
+                        <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-3 block">Commercial</span>
+                    </div>
+
+                    <!-- Subject 6 -->
+                    <div class="bg-slate-50 dark:bg-slate-950 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-brandBlue dark:hover:border-cyanHighlight hover:shadow-xl transition-all duration-300 text-center group cursor-pointer flex flex-col justify-between relative overflow-hidden" onclick="switchView('subjects')">
+                        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyanHighlight to-brandBlue opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <div>
+                            <div class="w-12 h-12 mx-auto bg-brandBlue/10 dark:bg-cyanHighlight/10 text-brandBlue dark:text-cyanHighlight rounded-xl flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition duration-300 shadow-sm">
+                                <i class="fas fa-square-root-alt"></i>
+                            </div>
+                            <h4 class="font-bold text-royalBlue dark:text-white text-sm mb-1">Business Mathematics</h4>
+                        </div>
+                        <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-3 block">Quantitative</span>
+                    </div>
+
+                    <!-- Subject 7 -->
+                    <div class="bg-slate-50 dark:bg-slate-950 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-brandBlue dark:hover:border-cyanHighlight hover:shadow-xl transition-all duration-300 text-center group cursor-pointer flex flex-col justify-between relative overflow-hidden" onclick="switchView('subjects')">
+                        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyanHighlight to-brandBlue opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <div>
+                            <div class="w-12 h-12 mx-auto bg-brandBlue/10 dark:bg-cyanHighlight/10 text-brandBlue dark:text-cyanHighlight rounded-xl flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition duration-300 shadow-sm">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                            </div>
+                            <h4 class="font-bold text-royalBlue dark:text-white text-sm mb-1">Corporate Finance & EPS</h4>
+                        </div>
+                        <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-3 block">Higher Ed</span>
+                    </div>
+
+                    <!-- Subject 8 -->
+                    <div class="bg-slate-50 dark:bg-slate-950 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-brandBlue dark:hover:border-cyanHighlight hover:shadow-xl transition-all duration-300 text-center group cursor-pointer flex flex-col justify-between relative overflow-hidden" onclick="switchView('subjects')">
+                        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyanHighlight to-brandBlue opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <div>
+                            <div class="w-12 h-12 mx-auto bg-brandBlue/10 dark:bg-cyanHighlight/10 text-brandBlue dark:text-cyanHighlight rounded-xl flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition duration-300 shadow-sm">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <h4 class="font-bold text-royalBlue dark:text-white text-sm mb-1">Management Accounting</h4>
+                        </div>
+                        <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-3 block">Advanced</span>
+                    </div>
+
+                    <!-- Subject 9 -->
+                    <div class="bg-slate-50 dark:bg-slate-950 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-brandBlue dark:hover:border-cyanHighlight hover:shadow-xl transition-all duration-300 text-center group cursor-pointer flex flex-col justify-between relative overflow-hidden" onclick="switchView('subjects')">
+                        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyanHighlight to-brandBlue opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <div>
+                            <div class="w-12 h-12 mx-auto bg-brandBlue/10 dark:bg-cyanHighlight/10 text-brandBlue dark:text-cyanHighlight rounded-xl flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition duration-300 shadow-sm">
+                                <i class="fas fa-receipt"></i>
+                            </div>
+                            <h4 class="font-bold text-royalBlue dark:text-white text-sm mb-1">Cost Accounting</h4>
+                        </div>
+                        <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-3 block">Specialized</span>
+                    </div>
+
+                    <!-- Subject 10 -->
+                    <div class="bg-slate-50 dark:bg-slate-950 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-brandBlue dark:hover:border-cyanHighlight hover:shadow-xl transition-all duration-300 text-center group cursor-pointer flex flex-col justify-between relative overflow-hidden" onclick="switchView('subjects')">
+                        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyanHighlight to-brandBlue opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                        <div>
+                            <div class="w-12 h-12 mx-auto bg-brandBlue/10 dark:bg-cyanHighlight/10 text-brandBlue dark:text-cyanHighlight rounded-xl flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition duration-300 shadow-sm">
+                                <i class="fas fa-globe-europe"></i>
+                            </div>
+                            <h4 class="font-bold text-royalBlue dark:text-white text-sm mb-1">Edexcel IGCSE / IAL Specialist</h4>
+                        </div>
+                        <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-3 block">UK Curriculum</span>
+                    </div>
+                </div>
+
+                <div class="mt-12 text-center">
+                    <button onclick="switchView('subjects')" class="bg-royalBlue dark:bg-slate-800 text-white hover:bg-surfaceDark border border-slate-700 font-bold px-8 py-3.5 rounded-xl shadow-lg transition duration-200 text-sm inline-flex items-center group">
+                        Explore Detailed Curriculum Subpage <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOME TUITION LAHORE -->
+        <section id="home-tuition" class="py-20 sm:py-24 bg-royalBlue dark:bg-slate-950 text-white relative overflow-hidden border-y border-slate-800 transition-colors duration-300">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+                <div class="space-y-6 text-center lg:text-left">
+                    <span class="bg-cyanHighlight text-royalBlue px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider">Physical Tutoring</span>
+                    <h2 class="text-3xl font-extrabold sm:text-4xl text-white tracking-tight">Premium Home Tuition in Lahore</h2>
+                    <p class="text-slate-300 leading-relaxed text-base">
+                        Exclusive, personalized 1-on-1 physical coaching available across prime residential areas in Lahore for high-achieving O/A Level and intermediate commerce students.
+                    </p>
+                    <div class="flex flex-wrap justify-center lg:justify-start items-center gap-4 sm:gap-6 pt-2 text-sm font-medium">
+                        <div class="flex items-center bg-white/5 border border-white/10 px-4 py-2.5 rounded-xl"><i class="fas fa-map-marker-alt text-cyanHighlight mr-2"></i> Prime Areas, Lahore</div>
+                        <div class="flex items-center bg-white/5 border border-white/10 px-4 py-2.5 rounded-xl"><i class="fas fa-user-graduate text-cyanHighlight mr-2"></i> 1-on-1 Mentorship</div>
+                    </div>
+                    <div class="pt-4">
+                        <button onclick="switchView('home-tuition')" class="bg-cyanHighlight text-royalBlue font-black px-8 py-3.5 rounded-xl shadow-xl hover:bg-sky-400 transition duration-200 text-sm inline-flex items-center group">
+                            Explore Home Tuition Subpage <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="bg-white/5 border border-white/10 backdrop-blur-md p-6 sm:p-10 rounded-3xl space-y-6 shadow-2xl">
+                    <h3 class="text-xl sm:text-2xl font-bold text-cyanHighlight">Why Choose Home Tuition?</h3>
+                    <ul class="space-y-4 text-sm text-slate-200">
+                        <li class="flex items-start"><i class="fas fa-check text-cyanHighlight mr-3 mt-1 font-bold"></i> Customized pace tailored to student learning curves.</li>
+                        <li class="flex items-start"><i class="fas fa-check text-cyanHighlight mr-3 mt-1 font-bold"></i> Rigorous past-paper evaluation and mock testing.</li>
+                        <li class="flex items-start"><i class="fas fa-check text-cyanHighlight mr-3 mt-1 font-bold"></i> Direct mentorship backed by 12+ years of teaching excellence.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT & REGISTRATION FORM -->
+        <section id="register" class="py-20 sm:py-24 bg-white dark:bg-slate-900 transition-colors duration-300">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 bg-royalBlue dark:bg-slate-950 text-white rounded-3xl p-6 sm:p-14 shadow-2xl relative overflow-hidden border border-slate-800">
+                <div class="absolute -right-20 -top-20 w-80 h-80 bg-cyanHighlight/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="text-center space-y-3 mb-10 sm:mb-12 relative z-10">
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-cyanHighlight tracking-tight">Registration & Inquiries</h2>
+                    <p class="text-slate-300 text-sm sm:text-base">Secure your slot for online virtual coaching or home tuition today.</p>
+                </div>
+                
+                <form id="registration-form" action="https://formspree.io/f/mqpzlgpr" method="POST" class="space-y-6 relative z-10">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Full Name</label>
+                            <input type="text" name="name" placeholder="Enter student/parent name" class="w-full bg-white/5 border border-white/20 rounded-xl px-4 py-3.5 text-white placeholder-slate-400 focus:outline-none focus:border-cyanHighlight transition" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Email Address</label>
+                            <input type="email" name="email" placeholder="e.g., student@gmail.com" class="w-full bg-white/5 border border-white/20 rounded-xl px-4 py-3.5 text-white placeholder-slate-400 focus:outline-none focus:border-cyanHighlight transition" required>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Phone / WhatsApp Number</label>
+                            <input type="text" name="phone" placeholder="+92 3XX XXXXXXX" class="w-full bg-white/5 border border-white/20 rounded-xl px-4 py-3.5 text-white placeholder-slate-400 focus:outline-none focus:border-cyanHighlight transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Select Curriculum / Stream</label>
+                            <select name="curriculum" class="w-full bg-[#0A192F] dark:bg-slate-900 border border-white/20 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-cyanHighlight transition">
+                                <option class="bg-royalBlue">CAIE O Level Accounting / Economics</option>
+                                <option class="bg-royalBlue">CAIE A Level Accounting / Business</option>
+                                <option class="bg-royalBlue">Edexcel IGCSE / IAL Specialist</option>
+                                <option class="bg-royalBlue">BBA / University Commerce</option>
+                                <option class="bg-royalBlue">Home Tuition Lahore</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Message / Special Inquiry</label>
+                        <textarea name="message" rows="4" placeholder="Mention your region (e.g., Qatar, Jeddah, UK, Lahore) or specific subjects..." class="w-full bg-white/5 border border-white/20 rounded-xl px-4 py-3.5 text-white placeholder-slate-400 focus:outline-none focus:border-cyanHighlight transition"></textarea>
+                    </div>
+                    <button id="registration-submit-btn" type="submit" class="w-full bg-cyanHighlight text-royalBlue font-black py-4 rounded-xl hover:bg-sky-400 transition duration-200 text-sm sm:text-base tracking-wide shadow-xl">
+                        Submit Registration & Inquiry
+                    </button>
+                    <div id="form-status" class="hidden rounded-xl px-5 py-4 text-center text-sm font-semibold" role="status" aria-live="polite"></div>
+                </form>
+
+                <div class="mt-10 pt-8 border-t border-white/10 flex flex-wrap justify-center items-center gap-6 sm:gap-8 text-xs sm:text-sm text-slate-300 relative z-10 font-medium">
+                    <div class="flex items-center"><i class="fas fa-envelope text-cyanHighlight mr-2.5 text-base"></i> arstudyhub6@gmail.com</div>
+                    <div class="flex items-center"><i class="fab fa-whatsapp text-emeraldAccent mr-2.5 text-lg"></i> +92 334 9826140</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ================= EXPERIENCE SUBPAGE VIEW ================= -->
+    <div id="experience-view" class="hidden min-h-screen bg-slate-50 dark:bg-slate-950 py-12 sm:py-16 transition-colors duration-300">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <!-- Subpage Navigation Header & Back Button -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
+                <button onclick="switchView('home')" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 bg-royalBlue text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-surfaceDark transition shadow-md group">
+                    <i class="fas fa-arrow-left group-hover:-translate-x-1 transition duration-200"></i> <span>Back to Main Website</span>
+                </button>
+                <div class="text-center sm:text-right">
+                    <span class="text-xs font-bold text-brandBlue dark:text-cyanHighlight uppercase tracking-wider">AR Study Hub</span>
+                    <span class="block text-xs text-slate-500 font-medium">Official Career Records</span>
+                </div>
+            </div>
+
+            <!-- Timeline / Career Trajectory Subpage Content -->
+            <div class="bg-royalBlue dark:bg-slate-900 text-white rounded-3xl p-6 sm:p-16 shadow-2xl relative overflow-hidden border border-slate-800">
+                <div class="absolute -right-24 -bottom-24 w-96 h-96 bg-cyanHighlight/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-24 -top-24 w-96 h-96 bg-brandBlue/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="text-center max-w-3xl mx-auto mb-16 relative z-10 space-y-4">
+                    <span class="inline-flex items-center space-x-2 text-xs font-bold bg-cyanHighlight/10 text-cyanHighlight border border-cyanHighlight/20 px-4 py-1.5 rounded-full uppercase tracking-widest shadow-inner">
+                        <i class="fas fa-award mr-1.5"></i> <span>Professional Milestones</span>
+                    </span>
+                    <h3 class="text-2xl sm:text-5xl font-extrabold text-white tracking-tight">12-Year Career Trajectory</h3>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">A distinguished chronicle of academic leadership, institutional excellence, and high-level corporate financial mastery.</p>
+                </div>
+
+                <div class="relative border-l-2 border-slate-700/80 ml-2 sm:ml-12 space-y-10 relative z-10">
+                    <!-- Item 1 -->
+                    <div class="relative pl-6 sm:pl-12 group">
+                        <div class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-royalBlue border-2 border-cyanHighlight group-hover:bg-cyanHighlight group-hover:scale-125 transition-all duration-300 shadow-[0_0_15px_rgba(14,165,233,0.7)]"></div>
+                        <div class="bg-white/5 border border-white/10 hover:border-cyanHighlight/40 p-6 sm:p-8 rounded-3xl transition-all duration-300 backdrop-blur-xl shadow-2xl group-hover:-translate-y-1">
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                                <span class="text-xs font-extrabold bg-gradient-to-r from-cyanHighlight to-brandBlue text-royalBlue px-4 py-1.5 rounded-full uppercase tracking-wider shadow-md">2014 – 2020</span>
+                                <span class="text-xs text-cyanHighlight font-semibold tracking-wide flex items-center"><i class="fas fa-building mr-2 text-sm"></i> AR Study Hub</span>
+                            </div>
+                            <h4 class="font-extrabold text-lg sm:text-xl text-white group-hover:text-cyanHighlight transition tracking-tight">Founder & Lead Educator</h4>
+                            <p class="text-xs text-cyanHighlight/90 font-semibold mb-3 tracking-wider uppercase">Private Academic Institution</p>
+                            <p class="text-sm text-slate-300 leading-relaxed font-normal">Successfully spearheaded academic coaching for over 1,000+ students in O/A Level Accounting & Economics, achieving top-tier distinction rates and regional recognition.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="relative pl-6 sm:pl-12 group">
+                        <div class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-royalBlue border-2 border-cyanHighlight group-hover:bg-cyanHighlight group-hover:scale-125 transition-all duration-300 shadow-[0_0_15px_rgba(14,165,233,0.7)]"></div>
+                        <div class="bg-white/5 border border-white/10 hover:border-cyanHighlight/40 p-6 sm:p-8 rounded-3xl transition-all duration-300 backdrop-blur-xl shadow-2xl group-hover:-translate-y-1">
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                                <span class="text-xs font-extrabold bg-gradient-to-r from-cyanHighlight to-brandBlue text-royalBlue px-4 py-1.5 rounded-full uppercase tracking-wider shadow-md">2018 – Present</span>
+                                <span class="text-xs text-cyanHighlight font-semibold tracking-wide flex items-center"><i class="fas fa-globe mr-2 text-sm"></i> Global GCC & UK Markets</span>
+                            </div>
+                            <h4 class="font-extrabold text-lg sm:text-xl text-white group-hover:text-cyanHighlight transition tracking-tight">International Online Tutor</h4>
+                            <p class="text-xs text-cyanHighlight/90 font-semibold mb-3 tracking-wider uppercase">Cross-Border Virtual Academy</p>
+                            <p class="text-sm text-slate-300 leading-relaxed font-normal">Delivering rigorous specialized 1-on-1 and interactive group virtual classes for expatriate and local students across Qatar, Jeddah, UAE, Oman, Kuwait, and the United Kingdom.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="relative pl-6 sm:pl-12 group">
+                        <div class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-royalBlue border-2 border-cyanHighlight group-hover:bg-cyanHighlight group-hover:scale-125 transition-all duration-300 shadow-[0_0_15px_rgba(14,165,233,0.7)]"></div>
+                        <div class="bg-white/5 border border-white/10 hover:border-cyanHighlight/40 p-6 sm:p-8 rounded-3xl transition-all duration-300 backdrop-blur-xl shadow-2xl group-hover:-translate-y-1">
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                                <span class="text-xs font-extrabold bg-gradient-to-r from-cyanHighlight to-brandBlue text-royalBlue px-4 py-1.5 rounded-full uppercase tracking-wider shadow-md">2020 – 2022</span>
+                                <span class="text-xs text-cyanHighlight font-semibold tracking-wide flex items-center"><i class="fas fa-graduation-cap mr-2 text-sm"></i> Beaconhouse</span>
+                            </div>
+                            <h4 class="font-extrabold text-lg sm:text-xl text-white group-hover:text-cyanHighlight transition tracking-tight">Senior Commerce Educator</h4>
+                            <p class="text-xs text-cyanHighlight/90 font-semibold mb-3 tracking-wider uppercase">Beaconhouse School System</p>
+                            <p class="text-sm text-slate-300 leading-relaxed font-normal">Taught O/A Level Accounting and Business Studies within premier flagship campus environments, implementing advanced formative assessment frameworks.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="relative pl-6 sm:pl-12 group">
+                        <div class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-royalBlue border-2 border-cyanHighlight group-hover:bg-cyanHighlight group-hover:scale-125 transition-all duration-300 shadow-[0_0_15px_rgba(14,165,233,0.7)]"></div>
+                        <div class="bg-white/5 border border-white/10 hover:border-cyanHighlight/40 p-6 sm:p-8 rounded-3xl transition-all duration-300 backdrop-blur-xl shadow-2xl group-hover:-translate-y-1">
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                                <span class="text-xs font-extrabold bg-gradient-to-r from-cyanHighlight to-brandBlue text-royalBlue px-4 py-1.5 rounded-full uppercase tracking-wider shadow-md">2022 – 2024</span>
+                                <span class="text-xs text-cyanHighlight font-semibold tracking-wide flex items-center"><i class="fas fa-university mr-2 text-sm"></i> LACAS</span>
+                            </div>
+                            <h4 class="font-extrabold text-lg sm:text-xl text-white group-hover:text-cyanHighlight transition tracking-tight">Accounting Specialist</h4>
+                            <p class="text-xs text-cyanHighlight/90 font-semibold mb-3 tracking-wider uppercase">LACAS School System</p>
+                            <p class="text-sm text-slate-300 leading-relaxed font-normal">Spearheaded CAIE and Edexcel Accounting curriculum streams, guiding high-achieving candidates through intensive past-paper training and analytical mastery.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 5 -->
+                    <div class="relative pl-6 sm:pl-12 group">
+                        <div class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-royalBlue border-2 border-cyanHighlight group-hover:bg-cyanHighlight group-hover:scale-125 transition-all duration-300 shadow-[0_0_15px_rgba(14,165,233,0.7)]"></div>
+                        <div class="bg-white/5 border border-white/10 hover:border-cyanHighlight/40 p-6 sm:p-8 rounded-3xl transition-all duration-300 backdrop-blur-xl shadow-2xl group-hover:-translate-y-1">
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                                <span class="text-xs font-extrabold bg-gradient-to-r from-cyanHighlight to-brandBlue text-royalBlue px-4 py-1.5 rounded-full uppercase tracking-wider shadow-md">2024 – 2025</span>
+                                <span class="text-xs text-cyanHighlight font-semibold tracking-wide flex items-center"><i class="fas fa-briefcase mr-2 text-sm"></i> Corporate Sector</span>
+                            </div>
+                            <h4 class="font-extrabold text-lg sm:text-xl text-white group-hover:text-cyanHighlight transition tracking-tight">Senior Corporate Accountant</h4>
+                            <p class="text-xs text-cyanHighlight/90 font-semibold mb-3 tracking-wider uppercase">Corporate Accounts Sector</p>
+                            <p class="text-sm text-slate-300 leading-relaxed font-normal">Managed enterprise-level general ledgers, tax compliance schedules, and statutory financial reporting, infusing real-world corporate financial perspectives into educational modules.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 6 -->
+                    <div class="relative pl-6 sm:pl-12 group">
+                        <div class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-royalBlue border-2 border-cyanHighlight group-hover:bg-cyanHighlight group-hover:scale-125 transition-all duration-300 shadow-[0_0_15px_rgba(14,165,233,0.7)]"></div>
+                        <div class="bg-white/5 border border-white/10 hover:border-cyanHighlight/40 p-6 sm:p-8 rounded-3xl transition-all duration-300 backdrop-blur-xl shadow-2xl group-hover:-translate-y-1">
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                                <span class="text-xs font-extrabold bg-gradient-to-r from-cyanHighlight to-brandBlue text-royalBlue px-4 py-1.5 rounded-full uppercase tracking-wider shadow-md">2025 – Present</span>
+                                <span class="text-xs text-cyanHighlight font-semibold tracking-wide flex items-center"><i class="fas fa-chalkboard-teacher mr-2 text-sm"></i> PGC</span>
+                            </div>
+                            <h4 class="font-extrabold text-lg sm:text-xl text-white group-hover:text-cyanHighlight transition tracking-tight">Senior Commerce Faculty</h4>
+                            <p class="text-xs text-cyanHighlight/90 font-semibold mb-3 tracking-wider uppercase">Punjab Group of Colleges (PGC)</p>
+                            <p class="text-sm text-slate-300 leading-relaxed font-normal">Directing advanced intermediate and undergraduate commerce and finance lectures, structuring high-impact curriculum plans and assessment strategies.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Return Action -->
+                <div class="mt-16 text-center relative z-10">
+                    <button onclick="switchView('home')" class="bg-cyanHighlight text-royalBlue font-black px-10 py-4 rounded-2xl shadow-xl hover:bg-sky-400 transition duration-200 text-sm tracking-wider uppercase">
+                        Return to Home Page
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= GLOBAL HUB SUBPAGE VIEW ================= -->
+    <div id="global-view" class="hidden min-h-screen bg-slate-50 dark:bg-slate-950 py-12 sm:py-16 transition-colors duration-300">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <!-- Subpage Navigation Header & Back Button -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
+                <button onclick="switchView('home')" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 bg-royalBlue text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-surfaceDark transition shadow-md group">
+                    <i class="fas fa-arrow-left group-hover:-translate-x-1 transition duration-200"></i> <span>Back to Main Website</span>
+                </button>
+                <div class="text-center sm:text-right">
+                    <span class="text-xs font-bold text-brandBlue dark:text-cyanHighlight uppercase tracking-wider">AR Study Hub</span>
+                    <span class="block text-xs text-slate-500 font-medium">Global Virtual Learning</span>
+                </div>
+            </div>
+
+            <!-- Global Virtual Learning Hub Content Box -->
+            <div class="bg-royalBlue dark:bg-slate-900 text-white rounded-3xl p-6 sm:p-16 shadow-2xl relative overflow-hidden border border-slate-800">
+                <div class="absolute -right-24 -bottom-24 w-96 h-96 bg-cyanHighlight/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-24 -top-24 w-96 h-96 bg-tealAccent/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+                    <div class="lg:col-span-7 space-y-6">
+                        <span class="inline-flex items-center space-x-2 text-xs font-extrabold text-cyanHighlight bg-cyanHighlight/10 border border-cyanHighlight/20 px-4 py-1.5 rounded-full uppercase tracking-widest shadow-inner">
+                            <i class="fas fa-satellite-dish mr-1.5 animate-pulse"></i> <span>International Remote Learning</span>
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">Global Virtual Learning & Remote Tutoring Hub</h2>
+                        <p class="text-slate-300 leading-relaxed text-sm sm:text-base font-normal">
+                            Delivering premier, highly tailored online instruction for international board students across Gulf territories and Europe, powered by state-of-the-art virtual pedagogy tools and real-time interactive workspaces.
+                        </p>
+                        
+                        <div class="space-y-4 pt-2">
+                            <div class="flex items-start space-x-4 bg-white/5 border border-white/10 hover:border-cyanHighlight/40 p-5 sm:p-6 rounded-2xl backdrop-blur-md transition duration-300 shadow-lg">
+                                <div class="bg-cyanHighlight/10 text-cyanHighlight p-3 rounded-xl mt-0.5 text-lg sm:text-xl"><i class="fas fa-globe-americas"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-white text-base tracking-wide">Gulf Region Coverage</h4>
+                                    <p class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">Dedicated virtual schedules customized for expatriate and local students in Qatar, Saudi Arabia (Jeddah, Riyadh), UAE, Kuwait, and Oman.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4 bg-white/5 border border-white/10 hover:border-cyanHighlight/40 p-5 sm:p-6 rounded-2xl backdrop-blur-md transition duration-300 shadow-lg">
+                                <div class="bg-cyanHighlight/10 text-cyanHighlight p-3 rounded-xl mt-0.5 text-lg sm:text-xl"><i class="fas fa-award"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-white text-base tracking-wide">UK & Edexcel IGCSE / IAL Specialization</h4>
+                                    <p class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">Expert exam preparation specifically aligned with Edexcel International GCSE and Advanced Level accounting and business frameworks.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4 bg-white/5 border border-white/10 hover:border-cyanHighlight/40 p-5 sm:p-6 rounded-2xl backdrop-blur-md transition duration-300 shadow-lg">
+                                <div class="bg-cyanHighlight/10 text-cyanHighlight p-3 rounded-xl mt-0.5 text-lg sm:text-xl"><i class="fas fa-laptop-code"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-white text-base tracking-wide">Advanced Virtual Pedagogy</h4>
+                                    <p class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">Utilizing graphic-tablet ledger walkthroughs, live digital T-accounts, instant past-paper marking schemes, and cloud-archived video sessions for seamless revision.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-white/5 border border-white/10 backdrop-blur-xl p-6 sm:p-10 rounded-3xl space-y-6 shadow-2xl relative">
+                        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-cyanHighlight to-tealAccent rounded-t-3xl"></div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-cyanHighlight tracking-wide">Curricula & Boards Covered</h3>
+                        <ul class="space-y-4 text-sm text-slate-200">
+                            <li class="flex items-center"><i class="fas fa-check-circle text-cyanHighlight mr-3 text-base"></i> CAIE O Level Accounting & Economics</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-cyanHighlight mr-3 text-base"></i> CAIE A Level Accounting & Business Studies</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-cyanHighlight mr-3 text-base"></i> Edexcel IGCSE / International A-Levels</li>
+                            <li class="flex items-center"><i class="fas fa-check-circle text-cyanHighlight mr-3 text-base"></i> BBA / Undergraduate Commerce Modules</li>
+                        </ul>
+                        <div class="pt-6 border-t border-slate-800">
+                            <a href="#register" onclick="switchView('home')" class="block text-center bg-cyanHighlight text-royalBlue font-black py-4 rounded-xl hover:bg-sky-400 transition duration-200 shadow-xl text-xs sm:text-sm tracking-wide uppercase">
+                                Schedule International Time-Zone Slot
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Return Action -->
+                <div class="mt-16 text-center relative z-10">
+                    <button onclick="switchView('home')" class="bg-cyanHighlight text-royalBlue font-black px-10 py-4 rounded-2xl shadow-xl hover:bg-sky-400 transition duration-200 text-sm tracking-wider uppercase">
+                        Return to Home Page
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SUBJECTS SUBPAGE VIEW ================= -->
+    <div id="subjects-view" class="hidden min-h-screen bg-slate-50 dark:bg-slate-950 py-12 sm:py-16 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <!-- Subpage Navigation Header & Back Button -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
+                <button onclick="switchView('home')" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 bg-royalBlue text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-surfaceDark transition shadow-md group">
+                    <i class="fas fa-arrow-left group-hover:-translate-x-1 transition duration-200"></i> <span>Back to Main Website</span>
+                </button>
+                <div class="text-center sm:text-right">
+                    <span class="text-xs font-bold text-brandBlue dark:text-cyanHighlight uppercase tracking-wider">AR Study Hub</span>
+                    <span class="block text-xs text-slate-500 font-medium">Specialized Commerce Curriculum</span>
+                </div>
+            </div>
+
+            <!-- Subjects Subpage Content Box -->
+            <div class="bg-royalBlue dark:bg-slate-900 text-white rounded-3xl p-6 sm:p-16 shadow-2xl relative overflow-hidden border border-slate-800">
+                <div class="absolute -right-24 -bottom-24 w-96 h-96 bg-cyanHighlight/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-24 -top-24 w-96 h-96 bg-tealAccent/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="text-center max-w-3xl mx-auto mb-16 relative z-10 space-y-4">
+                    <span class="inline-flex items-center space-x-2 text-xs font-extrabold text-cyanHighlight bg-cyanHighlight/10 border border-cyanHighlight/20 px-4 py-1.5 rounded-full uppercase tracking-widest shadow-inner">
+                        <i class="fas fa-book-open mr-1.5"></i> <span>Comprehensive Academic Curriculum</span>
+                    </span>
+                    <h3 class="text-2xl sm:text-5xl font-extrabold text-white tracking-tight">Specialized Commerce Subjects</h3>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed font-normal">
+                        Rigorous, structured modules meticulously designed for CAIE O/A Levels, Edexcel IGCSE/IAL, and undergraduate commerce standards, emphasizing analytical depth and distinction-level problem solving.
+                    </p>
+                </div>
+
+                <!-- Category 1: Accounting & Bookkeeping -->
+                <div class="space-y-8 relative z-10 mb-16">
+                    <div class="border-b border-slate-700/80 pb-3 flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="text-lg sm:text-xl font-extrabold text-cyanHighlight tracking-wide flex items-center">
+                            <i class="fas fa-calculator mr-3"></i> Financial & Cost Accounting
+                        </h4>
+                        <span class="text-xs font-semibold bg-white/5 border border-white/10 px-3 py-1 rounded-full text-slate-300">Core Stream</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white/5 border border-white/10 hover:border-cyanHighlight/40 p-6 sm:p-7 rounded-3xl transition duration-300 backdrop-blur-md shadow-xl space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h5 class="font-bold text-base sm:text-lg text-white">Financial Accounting</h5>
+                                <span class="text-xs bg-cyanHighlight/20 text-cyanHighlight font-semibold px-2.5 py-1 rounded-lg">O / A Level</span>
+                            </div>
+                            <p class="text-sm text-slate-300 leading-relaxed font-normal">Complete double-entry mechanics, trial balances, suspense accounts, incomplete records, partnership accounts, and limited company financial statements.</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 hover:border-cyanHighlight/40 p-6 sm:p-7 rounded-3xl transition duration-300 backdrop-blur-md shadow-xl space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h5 class="font-bold text-base sm:text-lg text-white">Principles of Accounting</h5>
+                                <span class="text-xs bg-cyanHighlight/20 text-cyanHighlight font-semibold px-2.5 py-1 rounded-lg">Foundation</span>
+                            </div>
+                            <p class="text-sm text-slate-300 leading-relaxed font-normal">Fundamental accounting concepts, books of prime entry, bank reconciliation statements, depreciation accounting, and control accounts reconciliation.</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 hover:border-cyanHighlight/40 p-6 sm:p-7 rounded-3xl transition duration-300 backdrop-blur-md shadow-xl space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h5 class="font-bold text-base sm:text-lg text-white">Cost & Management Accounting</h5>
+                                <span class="text-xs bg-cyanHighlight/20 text-cyanHighlight font-semibold px-2.5 py-1 rounded-lg">Advanced</span>
+                            </div>
+                            <p class="text-sm text-slate-300 leading-relaxed font-normal">Job, batch, and process costing, overhead absorption, marginal versus absorption costing, budgeting, variance analysis, and investment appraisal.</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 hover:border-cyanHighlight/40 p-6 sm:p-7 rounded-3xl transition duration-300 backdrop-blur-md shadow-xl space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h5 class="font-bold text-base sm:text-lg text-white">Corporate Finance & EPS</h5>
+                                <span class="text-xs bg-cyanHighlight/20 text-cyanHighlight font-semibold px-2.5 py-1 rounded-lg">Higher Education</span>
+                            </div>
+                            <p class="text-sm text-slate-300 leading-relaxed font-normal">Ratio analysis, interpretation of published financial statements, cash flow statements, earnings per share (EPS), and capital structure evaluation.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 2: Economics & Business Management -->
+                <div class="space-y-8 relative z-10 mb-16">
+                    <div class="border-b border-slate-700/80 pb-3 flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="text-lg sm:text-xl font-extrabold text-cyanHighlight tracking-wide flex items-center">
+                            <i class="fas fa-chart-line mr-3"></i> Economics & Business Management
+                        </h4>
+                        <span class="text-xs font-semibold bg-white/5 border border-white/10 px-3 py-1 rounded-full text-slate-300">Strategic Stream</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white/5 border border-white/10 hover:border-cyanHighlight/40 p-6 sm:p-7 rounded-3xl transition duration-300 backdrop-blur-md shadow-xl space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h5 class="font-bold text-base sm:text-lg text-white">Micro & Macro Economics</h5>
+                                <span class="text-xs bg-cyanHighlight/20 text-cyanHighlight font-semibold px-2.5 py-1 rounded-lg">Theory & Policy</span>
+                            </div>
+                            <p class="text-sm text-slate-300 leading-relaxed font-normal">Price elasticity, market failures, fiscal and monetary policy, economic growth, international trade, inflation, and exchange rate dynamics.</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 hover:border-cyanHighlight/40 p-6 sm:p-7 rounded-3xl transition duration-300 backdrop-blur-md shadow-xl space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h5 class="font-bold text-base sm:text-lg text-white">Business Studies</h5>
+                                <span class="text-xs bg-cyanHighlight/20 text-cyanHighlight font-semibold px-2.5 py-1 rounded-lg">Management</span>
+                            </div>
+                            <p class="text-sm text-slate-300 leading-relaxed font-normal">Enterprise creation, marketing mix, human resource management, operations management, strategic planning, and financial decision-making.</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 hover:border-cyanHighlight/40 p-6 sm:p-7 rounded-3xl transition duration-300 backdrop-blur-md shadow-xl space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h5 class="font-bold text-base sm:text-lg text-white">Commerce & Banking</h5>
+                                <span class="text-xs bg-cyanHighlight/20 text-cyanHighlight font-semibold px-2.5 py-1 rounded-lg">Commercial</span>
+                            </div>
+                            <p class="text-sm text-slate-300 leading-relaxed font-normal">Structure of commercial banks, central banking operations, trade documentation, international payment systems, and financial market instruments.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 3: Quantitative & International Boards -->
+                <div class="space-y-8 relative z-10">
+                    <div class="border-b border-slate-700/80 pb-3 flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="text-lg sm:text-xl font-extrabold text-cyanHighlight tracking-wide flex items-center">
+                            <i class="fas fa-square-root-alt mr-3"></i> Quantitative & International Examination Boards
+                        </h4>
+                        <span class="text-xs font-semibold bg-white/5 border border-white/10 px-3 py-1 rounded-full text-slate-300">Specialized Stream</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white/5 border border-white/10 hover:border-cyanHighlight/40 p-6 sm:p-7 rounded-3xl transition duration-300 backdrop-blur-md shadow-xl space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h5 class="font-bold text-base sm:text-lg text-white">Business Mathematics</h5>
+                                <span class="text-xs bg-cyanHighlight/20 text-cyanHighlight font-semibold px-2.5 py-1 rounded-lg">Quantitative</span>
+                            </div>
+                            <p class="text-sm text-slate-300 leading-relaxed font-normal">Commercial arithmetic, simple and compound interest, annuities, matrices, linear programming, and statistical techniques for commerce.</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 hover:border-cyanHighlight/40 p-6 sm:p-7 rounded-3xl transition duration-300 backdrop-blur-md shadow-xl space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h5 class="font-bold text-base sm:text-lg text-white">Edexcel IGCSE & IAL Specialist</h5>
+                                <span class="text-xs bg-cyanHighlight/20 text-cyanHighlight font-semibold px-2.5 py-1 rounded-lg">UK Curriculum</span>
+                            </div>
+                            <p class="text-sm text-slate-300 leading-relaxed font-normal">Targeted past-paper training and modular syllabus coverage specifically customized for Edexcel International GCSE and Advanced Level standards.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Return Action -->
+                <div class="mt-16 text-center relative z-10">
+                    <button onclick="switchView('home')" class="bg-cyanHighlight text-royalBlue font-black px-10 py-4 rounded-2xl shadow-xl hover:bg-sky-400 transition duration-200 text-sm tracking-wider uppercase">
+                        Return to Home Page
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= HOME TUITION SUBPAGE VIEW ================= -->
+    <div id="home-tuition-view" class="hidden min-h-screen bg-slate-50 dark:bg-slate-950 py-12 sm:py-16 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <!-- Subpage Navigation Header & Back Button -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
+                <button onclick="switchView('home')" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 bg-royalBlue text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-surfaceDark transition shadow-md group">
+                    <i class="fas fa-arrow-left group-hover:-translate-x-1 transition duration-200"></i> <span>Back to Main Website</span>
+                </button>
+                <div class="text-center sm:text-right">
+                    <span class="text-xs font-bold text-brandBlue dark:text-cyanHighlight uppercase tracking-wider">AR Study Hub</span>
+                    <span class="block text-xs text-slate-500 font-medium">Lahore Physical Tutoring Division</span>
+                </div>
+            </div>
+
+            <!-- Home Tuition Subpage Content Box -->
+            <div class="bg-royalBlue dark:bg-slate-900 text-white rounded-3xl p-6 sm:p-16 shadow-2xl relative overflow-hidden border border-slate-800">
+                <div class="absolute -right-24 -bottom-24 w-96 h-96 bg-cyanHighlight/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-24 -top-24 w-96 h-96 bg-emeraldAccent/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="text-center max-w-3xl mx-auto mb-16 relative z-10 space-y-4">
+                    <span class="inline-flex items-center space-x-2 text-xs font-extrabold text-cyanHighlight bg-cyanHighlight/10 border border-cyanHighlight/20 px-4 py-1.5 rounded-full uppercase tracking-widest shadow-inner">
+                        <i class="fas fa-map-marker-alt mr-1.5"></i> <span>Exclusive 1-on-1 Mentorship</span>
+                    </span>
+                    <h3 class="text-2xl sm:text-5xl font-extrabold text-white tracking-tight">Premium Home Tuition in Lahore</h3>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed font-normal">
+                        Elite physical coaching delivered directly to your residence across prime areas of Lahore. Tailored specifically for O/A Level and Intermediate commerce candidates seeking distinction-level mastery.
+                    </p>
+                </div>
+
+                <!-- Core Highlights Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10 mb-16">
+                    <div class="bg-white/5 border border-white/10 hover:border-cyanHighlight/40 p-6 sm:p-8 rounded-3xl transition duration-300 backdrop-blur-md shadow-xl space-y-4">
+                        <div class="w-14 h-14 bg-cyanHighlight/10 text-cyanHighlight rounded-2xl flex items-center justify-center text-2xl font-bold">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h4 class="font-bold text-lg sm:text-xl text-white">Individualized Attention</h4>
+                        <p class="text-sm text-slate-300 leading-relaxed font-normal">Completely customized lesson pacing focused strictly on the student’s specific learning curves, knowledge gaps, and academic objectives.</p>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 hover:border-cyanHighlight/40 p-6 sm:p-8 rounded-3xl transition duration-300 backdrop-blur-md shadow-xl space-y-4">
+                        <div class="w-14 h-14 bg-cyanHighlight/10 text-cyanHighlight rounded-2xl flex items-center justify-center text-2xl font-bold">
+                            <i class="fas fa-file-signature"></i>
+                        </div>
+                        <h4 class="font-bold text-lg sm:text-xl text-white">Rigorous Past Paper Drills</h4>
+                        <p class="text-sm text-slate-300 leading-relaxed font-normal">Extensive timed practice using CAIE and Edexcel past papers, accompanied by strict examiner-standard marking and error correction feedback.</p>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 hover:border-cyanHighlight/40 p-6 sm:p-8 rounded-3xl transition duration-300 backdrop-blur-md shadow-xl space-y-4">
+                        <div class="w-14 h-14 bg-cyanHighlight/10 text-cyanHighlight rounded-2xl flex items-center justify-center text-2xl font-bold">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h4 class="font-bold text-lg sm:text-xl text-white">12+ Years Direct Expertise</h4>
+                        <p class="text-sm text-slate-300 leading-relaxed font-normal">Direct physical mentorship under Sir Abdul Rehman Dastoor, combining top institutional teaching backgrounds with corporate accounting insights.</p>
+                    </div>
+                </div>
+
+                <!-- Areas Covered Section -->
+                <div class="bg-white/5 border border-white/10 backdrop-blur-xl p-6 sm:p-12 rounded-3xl relative z-10 space-y-8 mb-16 shadow-2xl">
+                    <div class="border-b border-slate-700/80 pb-3 flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="text-base sm:text-xl font-extrabold text-cyanHighlight tracking-wide flex items-center">
+                            <i class="fas fa-map-marked-alt mr-3"></i> Prime Residential Areas Covered in Lahore
+                        </h4>
+                        <span class="text-xs font-semibold bg-white/5 border border-white/10 px-3 py-1 rounded-full text-slate-300">Physical Visits</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                        <div class="bg-royalBlue/50 border border-white/10 p-4 rounded-2xl text-center font-semibold text-xs sm:text-sm text-slate-200">DHA Lahore (Ph 1-8)</div>
+                        <div class="bg-royalBlue/50 border border-white/10 p-4 rounded-2xl text-center font-semibold text-xs sm:text-sm text-slate-200">Gulberg (I, II, III)</div>
+                        <div class="bg-royalBlue/50 border border-white/10 p-4 rounded-2xl text-center font-semibold text-xs sm:text-sm text-slate-200">Model Town</div>
+                        <div class="bg-royalBlue/50 border border-white/10 p-4 rounded-2xl text-center font-semibold text-xs sm:text-sm text-slate-200">Johar Town</div>
+                        <div class="bg-royalBlue/50 border border-white/10 p-4 rounded-2xl text-center font-semibold text-xs sm:text-sm text-slate-200">Bahria Town</div>
+                        <div class="bg-royalBlue/50 border border-white/10 p-4 rounded-2xl text-center font-semibold text-xs sm:text-sm text-slate-200">Lahore Cantt</div>
+                        <div class="bg-royalBlue/50 border border-white/10 p-4 rounded-2xl text-center font-semibold text-xs sm:text-sm text-slate-200">Garden Town</div>
+                        <div class="bg-royalBlue/50 border border-white/10 p-4 rounded-2xl text-center font-semibold text-xs sm:text-sm text-slate-200">Fazaia / Askari</div>
+                    </div>
+                </div>
+
+                <!-- Action CTA Box -->
+                <div class="text-center space-y-6 relative z-10 bg-gradient-to-r from-royalBlue via-surfaceDark to-royalBlue p-6 sm:p-8 rounded-3xl border border-white/10">
+                    <h4 class="text-xl sm:text-2xl font-bold text-white">Ready to Secure Top Distinction Grades?</h4>
+                    <p class="text-slate-300 text-sm max-w-xl mx-auto">Book a preliminary consultation or arrange a physical home tuition assessment slot in Lahore today.</p>
+                    <div class="flex flex-wrap justify-center gap-4 pt-2">
+                        <a href="https://wa.me/923349826140" target="_blank" class="bg-emeraldAccent text-white font-bold px-7 sm:px-8 py-3.5 rounded-xl shadow-xl hover:opacity-95 transition duration-200 text-xs sm:text-sm inline-flex items-center">
+                            <i class="fab fa-whatsapp mr-2 text-lg"></i> Book via WhatsApp
+                        </a>
+                        <a href="#register" onclick="switchView('home')" class="bg-cyanHighlight text-royalBlue font-bold px-7 sm:px-8 py-3.5 rounded-xl shadow-xl hover:bg-sky-400 transition duration-200 text-xs sm:text-sm inline-flex items-center">
+                            Fill Registration Form <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Bottom Return Action -->
+                <div class="mt-16 text-center relative z-10">
+                    <button onclick="switchView('home')" class="bg-cyanHighlight text-royalBlue font-black px-10 py-4 rounded-2xl shadow-xl hover:bg-sky-400 transition duration-200 text-sm tracking-wider uppercase">
+                        Return to Home Page
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= STUDENT RESOURCE HUB & VIDEO GALLERY SUBPAGE VIEW ================= -->
+    <div id="resources-view" class="hidden min-h-screen bg-slate-50 dark:bg-slate-950 py-12 sm:py-16 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <!-- Subpage Navigation Header & Back Button -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
+                <button onclick="switchView('home')" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 bg-royalBlue text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-surfaceDark transition shadow-md group">
+                    <i class="fas fa-arrow-left group-hover:-translate-x-1 transition duration-200"></i> <span>Back to Main Website</span>
+                </button>
+                <div class="text-center sm:text-right">
+                    <span class="text-xs font-bold text-brandBlue dark:text-cyanHighlight uppercase tracking-wider">AR Study Hub</span>
+                    <span class="block text-xs text-slate-500 font-medium">Student Resource & Video Library</span>
+                </div>
+            </div>
+
+            <!-- Resources Subpage Content Box -->
+            <div class="bg-royalBlue dark:bg-slate-900 text-white rounded-3xl p-6 sm:p-16 shadow-2xl relative overflow-hidden border border-slate-800">
+                <div class="absolute -right-24 -bottom-24 w-96 h-96 bg-cyanHighlight/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-24 -top-24 w-96 h-96 bg-brandBlue/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="text-center max-w-3xl mx-auto mb-16 relative z-10 space-y-4">
+                    <span class="inline-flex items-center space-x-2 text-xs font-extrabold text-cyanHighlight bg-cyanHighlight/10 border border-cyanHighlight/20 px-4 py-1.5 rounded-full uppercase tracking-widest shadow-inner">
+                        <i class="fas fa-folder-open mr-1.5"></i> <span>Academic Downloads & Media</span>
+                    </span>
+                    <h3 class="text-2xl sm:text-5xl font-extrabold text-white tracking-tight">Student Resource Hub & Video Gallery</h3>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed font-normal">
+                        Click on any resource, revision kit, or lecture below to instantly connect with Sir Abdul Rehman on WhatsApp and get full access.
+                    </p>
+                </div>
+
+                <!-- Section 1: Downloadable Study Aids & Ledger Worksheets -->
+                <div class="space-y-8 relative z-10 mb-16">
+                    <div class="border-b border-slate-700/80 pb-3 flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="text-lg sm:text-xl font-extrabold text-cyanHighlight tracking-wide flex items-center">
+                            <i class="fas fa-file-pdf mr-3"></i> Ledger Worksheets & Academic Handouts
+                        </h4>
+                        <span class="text-xs font-semibold bg-white/5 border border-white/10 px-3 py-1 rounded-full text-slate-300">PDF Templates</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Card 1 -->
+                        <a href="https://wa.me/923349826140?text=Hello%20Sir,%20I%20want%20to%20get%20the%20Double-Entry%20%26%20T-Accounts%20worksheets." target="_blank" class="bg-white/5 border border-white/10 hover:border-cyanHighlight p-6 sm:p-7 rounded-3xl transition duration-300 backdrop-blur-md shadow-xl space-y-4 flex flex-col justify-between group block hover:-translate-y-1">
+                            <div class="space-y-3">
+                                <div class="w-12 h-12 bg-cyanHighlight/10 text-cyanHighlight rounded-xl flex items-center justify-center text-xl font-bold group-hover:scale-110 transition">
+                                    <i class="fas fa-table"></i>
+                                </div>
+                                <h5 class="font-bold text-base sm:text-lg text-white group-hover:text-cyanHighlight transition">Double-Entry & T-Accounts</h5>
+                                <p class="text-sm text-slate-300 leading-relaxed font-normal">Standardized practice templates for general ledger postings, trial balance extractions, and adjustments.</p>
+                            </div>
+                            <span class="inline-flex items-center text-cyanHighlight font-semibold text-sm pt-4 border-t border-slate-800">
+                                Get via WhatsApp <i class="fab fa-whatsapp ml-1.5 text-base text-emeraldAccent"></i>
+                            </span>
+                        </a>
+
+                        <!-- Card 2 -->
+                        <a href="https://wa.me/923349826140?text=Hello%20Sir,%20I%20want%20to%20get%20the%20Incomplete%20Records%20%26%20Partnership%20Guides." target="_blank" class="bg-white/5 border border-white/10 hover:border-cyanHighlight p-6 sm:p-7 rounded-3xl transition duration-300 backdrop-blur-md shadow-xl space-y-4 flex flex-col justify-between group block hover:-translate-y-1">
+                            <div class="space-y-3">
+                                <div class="w-12 h-12 bg-cyanHighlight/10 text-cyanHighlight rounded-xl flex items-center justify-center text-xl font-bold group-hover:scale-110 transition">
+                                    <i class="fas fa-file-invoice"></i>
+                                </div>
+                                <h5 class="font-bold text-base sm:text-lg text-white group-hover:text-cyanHighlight transition">Incomplete Records & Partnership Guides</h5>
+                                <p class="text-sm text-slate-300 leading-relaxed font-normal">Comprehensive reference sheets detailing statement of affairs, profit calculations, and partnership appropriations.</p>
+                            </div>
+                            <span class="inline-flex items-center text-cyanHighlight font-semibold text-sm pt-4 border-t border-slate-800">
+                                Get via WhatsApp <i class="fab fa-whatsapp ml-1.5 text-base text-emeraldAccent"></i>
+                            </span>
+                        </a>
+
+                        <!-- Card 3 -->
+                        <a href="https://wa.me/923349826140?text=Hello%20Sir,%20I%20want%20to%20get%20the%20Ratio%20Formula%20%26%20Cash%20Flow%20Sheets." target="_blank" class="bg-white/5 border border-white/10 hover:border-cyanHighlight p-6 sm:p-7 rounded-3xl transition duration-300 backdrop-blur-md shadow-xl space-y-4 flex flex-col justify-between group block hover:-translate-y-1">
+                            <div class="space-y-3">
+                                <div class="w-12 h-12 bg-cyanHighlight/10 text-cyanHighlight rounded-xl flex items-center justify-center text-xl font-bold group-hover:scale-110 transition">
+                                    <i class="fas fa-chart-pie"></i>
+                                </div>
+                                <h5 class="font-bold text-base sm:text-lg text-white group-hover:text-cyanHighlight transition">Ratio Formula & Cash Flow Sheets</h5>
+                                <p class="text-sm text-slate-300 leading-relaxed font-normal">Quick-revision summary cards covering profitability, liquidity, efficiency ratios, and IAS 7 cash flow statements.</p>
+                            </div>
+                            <span class="inline-flex items-center text-cyanHighlight font-semibold text-sm pt-4 border-t border-slate-800">
+                                Get via WhatsApp <i class="fab fa-whatsapp ml-1.5 text-base text-emeraldAccent"></i>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Section 2: Solved Past Papers & Revision Kits -->
+                <div class="space-y-8 relative z-10 mb-16">
+                    <div class="border-b border-slate-700/80 pb-3 flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="text-lg sm:text-xl font-extrabold text-cyanHighlight tracking-wide flex items-center">
+                            <i class="fas fa-book mr-3"></i> Solved Revision Kits & Examiner Strategies
+                        </h4>
+                        <span class="text-xs font-semibold bg-white/5 border border-white/10 px-3 py-1 rounded-full text-slate-300">Exam Prep</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Kit 1 -->
+                        <a href="https://wa.me/923349826140?text=Hello%20Sir,%20I%20want%20to%20access%20the%20CAIE%20O/A%20Level%20Accounting%20Solutions." target="_blank" class="bg-white/5 border border-white/10 hover:border-cyanHighlight p-6 sm:p-7 rounded-3xl transition duration-300 backdrop-blur-md shadow-xl space-y-3 group block hover:-translate-y-1">
+                            <div class="flex items-center justify-between">
+                                <h5 class="font-bold text-base sm:text-lg text-white group-hover:text-cyanHighlight transition">CAIE O/A Level Accounting Solutions</h5>
+                                <span class="text-xs bg-cyanHighlight/20 text-cyanHighlight font-semibold px-2.5 py-1 rounded-lg">Cambridge</span>
+                            </div>
+                            <p class="text-sm text-slate-300 leading-relaxed font-normal">Step-by-step fully worked past paper solutions highlighting common student pitfalls, marking scheme breakdowns, and time-management tips.</p>
+                            <span class="inline-flex items-center text-cyanHighlight font-semibold text-sm pt-2">
+                                Request Access <i class="fab fa-whatsapp ml-1.5 text-base text-emeraldAccent"></i>
+                            </span>
+                        </a>
+
+                        <!-- Kit 2 -->
+                        <a href="https://wa.me/923349826140?text=Hello%20Sir,%20I%20want%20to%20access%20the%20Edexcel%20IGCSE%20/%20IAL%20Structured%20Kits." target="_blank" class="bg-white/5 border border-white/10 hover:border-cyanHighlight p-6 sm:p-7 rounded-3xl transition duration-300 backdrop-blur-md shadow-xl space-y-3 group block hover:-translate-y-1">
+                            <div class="flex items-center justify-between">
+                                <h5 class="font-bold text-base sm:text-lg text-white group-hover:text-cyanHighlight transition">Edexcel IGCSE / IAL Structured Kits</h5>
+                                <span class="text-xs bg-cyanHighlight/20 text-cyanHighlight font-semibold px-2.5 py-1 rounded-lg">Edexcel</span>
+                            </div>
+                            <p class="text-sm text-slate-300 leading-relaxed font-normal">Modular revision packs tailored strictly to Edexcel paper styles, featuring high-yield essay frameworks and data-response strategies.</p>
+                            <span class="inline-flex items-center text-cyanHighlight font-semibold text-sm pt-2">
+                                Request Access <i class="fab fa-whatsapp ml-1.5 text-base text-emeraldAccent"></i>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Section 3: Video Lecture Gallery -->
+                <div class="space-y-8 relative z-10">
+                    <div class="border-b border-slate-700/80 pb-3 flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="text-lg sm:text-xl font-extrabold text-cyanHighlight tracking-wide flex items-center">
+                            <i class="fab fa-youtube mr-3"></i> Video Lecture & Walkthrough Gallery
+                        </h4>
+                        <span class="text-xs font-semibold bg-white/5 border border-white/10 px-3 py-1 rounded-full text-slate-300">Cloud Archive</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Video 1 -->
+                        <a href="https://wa.me/923349826140?text=Hello%20Sir,%20I%20want%20to%20watch%20the%20Graphic%20Tablet%20Ledger%20Walkthrough%20video." target="_blank" class="bg-white/5 border border-white/10 hover:border-cyanHighlight p-6 rounded-3xl transition duration-300 backdrop-blur-md shadow-xl space-y-4 group block hover:-translate-y-1">
+                            <div class="relative rounded-2xl overflow-hidden bg-slate-900 h-44 flex items-center justify-center border border-white/10 group-hover:border-cyanHighlight transition">
+                                <div class="absolute inset-0 bg-cover bg-center opacity-40 group-hover:scale-105 transition duration-500" style="background-image: url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80&w=600')"></div>
+                                <div class="w-14 h-14 bg-cyanHighlight text-royalBlue rounded-full flex items-center justify-center text-xl shadow-xl relative z-10 group-hover:scale-110 transition">
+                                    <i class="fas fa-play ml-1"></i>
+                                </div>
+                            </div>
+                            <h5 class="font-bold text-base text-white group-hover:text-cyanHighlight transition">Graphic Tablet Ledger Walkthrough</h5>
+                            <p class="text-xs text-slate-300 leading-relaxed">Visual demonstration of complex control accounts and ledger postings.</p>
+                            <span class="inline-flex items-center text-cyanHighlight font-semibold text-xs pt-1">
+                                Watch via WhatsApp <i class="fab fa-whatsapp ml-1.5 text-sm text-emeraldAccent"></i>
+                            </span>
+                        </a>
+
+                        <!-- Video 2 -->
+                        <a href="https://wa.me/923349826140?text=Hello%20Sir,%20I%20want%20to%20watch%20the%20Live%20Doubt%20Solving%20%26%20Exam%20Strategy%20video." target="_blank" class="bg-white/5 border border-white/10 hover:border-cyanHighlight p-6 rounded-3xl transition duration-300 backdrop-blur-md shadow-xl space-y-4 group block hover:-translate-y-1">
+                            <div class="relative rounded-2xl overflow-hidden bg-slate-900 h-44 flex items-center justify-center border border-white/10 group-hover:border-cyanHighlight transition">
+                                <div class="absolute inset-0 bg-cover bg-center opacity-40 group-hover:scale-105 transition duration-500" style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=600')"></div>
+                                <div class="w-14 h-14 bg-cyanHighlight text-royalBlue rounded-full flex items-center justify-center text-xl shadow-xl relative z-10 group-hover:scale-110 transition">
+                                    <i class="fas fa-play ml-1"></i>
+                                </div>
+                            </div>
+                            <h5 class="font-bold text-base text-white group-hover:text-cyanHighlight transition">Live Doubt Solving & Exam Strategy</h5>
+                            <p class="text-xs text-slate-300 leading-relaxed">Interactive question-and-answer session addressing tricky past paper queries.</p>
+                            <span class="inline-flex items-center text-cyanHighlight font-semibold text-xs pt-1">
+                                Watch via WhatsApp <i class="fab fa-whatsapp ml-1.5 text-sm text-emeraldAccent"></i>
+                            </span>
+                        </a>
+
+                        <!-- Video 3 -->
+                        <a href="https://wa.me/923349826140?text=Hello%20Sir,%20I%20want%20to%20watch%20the%20Topical%20Revision%20Masterclass%20video." target="_blank" class="bg-white/5 border border-white/10 hover:border-cyanHighlight p-6 rounded-3xl transition duration-300 backdrop-blur-md shadow-xl space-y-4 group block hover:-translate-y-1">
+                            <div class="relative rounded-2xl overflow-hidden bg-slate-900 h-44 flex items-center justify-center border border-white/10 group-hover:border-cyanHighlight transition">
+                                <div class="absolute inset-0 bg-cover bg-center opacity-40 group-hover:scale-105 transition duration-500" style="background-image: url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80&w=600')"></div>
+                                <div class="w-14 h-14 bg-cyanHighlight text-royalBlue rounded-full flex items-center justify-center text-xl shadow-xl relative z-10 group-hover:scale-110 transition">
+                                    <i class="fas fa-play ml-1"></i>
+                                </div>
+                            </div>
+                            <h5 class="font-bold text-base text-white group-hover:text-cyanHighlight transition">Topical Revision Masterclass</h5>
+                            <p class="text-xs text-slate-300 leading-relaxed">Comprehensive review session focused on high-weightage exam topics.</p>
+                            <span class="inline-flex items-center text-cyanHighlight font-semibold text-xs pt-1">
+                                Watch via WhatsApp <i class="fab fa-whatsapp ml-1.5 text-sm text-emeraldAccent"></i>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Bottom Return Action -->
+                <div class="mt-16 text-center relative z-10">
+                    <button onclick="switchView('home')" class="bg-cyanHighlight text-royalBlue font-black px-10 py-4 rounded-2xl shadow-xl hover:bg-sky-400 transition duration-200 text-sm tracking-wider uppercase">
+                        Return to Home Page
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-800 text-sm">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p>&copy; 2026 AR Study Hub — Sir Abdul Rehman Dastoor. All Rights Reserved.</p>
+            <div class="flex justify-center gap-5 mt-4">
+                <a href="https://wa.me/923349826140" target="_blank"><i class="fab fa-whatsapp text-lg"></i></a>
+                <a href="mailto:ahmadkamran0978@gmail.com"><i class="fas fa-envelope text-lg"></i></a>
+            </div>
+            <div class="mt-4 text-xs text-slate-500 space-y-1">
+                <p>Made by Ahmad</p>
+                <p>Contact: 03244717364 | Email: ahmadkamran0978@gmail.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts for Dark Mode, View Switching, and Mobile Menu Toggle -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+            const icon = menuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        }
+
+        menuBtn.addEventListener('click', toggleMobileMenu);
+
+        // Dark Mode Toggle Function
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            if (document.documentElement.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Formspree AJAX submission — keeps the visitor on this page
+        const registrationForm = document.getElementById('registration-form');
+        const registrationSubmitBtn = document.getElementById('registration-submit-btn');
+        const formStatus = document.getElementById('form-status');
+
+        if (registrationForm) {
+            registrationForm.addEventListener('submit', async function(event) {
+                event.preventDefault();
+
+                const originalButtonText = registrationSubmitBtn.innerHTML;
+                registrationSubmitBtn.disabled = true;
+                registrationSubmitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Sending...';
+                formStatus.className = 'hidden rounded-xl px-5 py-4 text-center text-sm font-semibold';
+                formStatus.textContent = '';
+
+                try {
+                    const response = await fetch(registrationForm.action, {
+                        method: 'POST',
+                        body: new FormData(registrationForm),
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+
+                    if (response.ok) {
+                        formStatus.className = 'rounded-xl px-5 py-4 text-center text-sm font-semibold bg-emerald-500/15 border border-emerald-400/30 text-emerald-200';
+                        formStatus.innerHTML = '<i class="fas fa-check-circle mr-2"></i>Thank you! Your registration/inquiry has been submitted successfully. We will contact you soon.';
+                        registrationForm.reset();
+                    } else {
+                        let errorMessage = 'Something went wrong while submitting the form. Please try again.';
+                        try {
+                            const data = await response.json();
+                            if (data && data.errors && data.errors.length) {
+                                errorMessage = data.errors.map(error => error.message).join(' ');
+                            }
+                        } catch (e) {}
+                        formStatus.className = 'rounded-xl px-5 py-4 text-center text-sm font-semibold bg-red-500/15 border border-red-400/30 text-red-200';
+                        formStatus.innerHTML = '<i class="fas fa-exclamation-circle mr-2"></i>' + errorMessage;
+                    }
+                } catch (error) {
+                    formStatus.className = 'rounded-xl px-5 py-4 text-center text-sm font-semibold bg-red-500/15 border border-red-400/30 text-red-200';
+                    formStatus.innerHTML = '<i class="fas fa-exclamation-circle mr-2"></i>Unable to send right now. Please check your internet connection and try again.';
+                } finally {
+                    registrationSubmitBtn.disabled = false;
+                    registrationSubmitBtn.innerHTML = originalButtonText;
+                }
+            });
+        }
+
+        // View Switcher Function for Subpages Navigation
+        function switchView(viewName) {
+            const homeView = document.getElementById('home-view');
+            const expView = document.getElementById('experience-view');
+            const globalView = document.getElementById('global-view');
+            const subjectsView = document.getElementById('subjects-view');
+            const tuitionView = document.getElementById('home-tuition-view');
+            const resourcesView = document.getElementById('resources-view');
+            
+            // Hide all views first
+            homeView.classList.add('hidden');
+            expView.classList.add('hidden');
+            globalView.classList.add('hidden');
+            subjectsView.classList.add('hidden');
+            tuitionView.classList.add('hidden');
+            resourcesView.classList.add('hidden');
+            
+            if (viewName === 'experience') {
+                expView.classList.remove('hidden');
+            } else if (viewName === 'global') {
+                globalView.classList.remove('hidden');
+            } else if (viewName === 'subjects') {
+                subjectsView.classList.remove('hidden');
+            } else if (viewName === 'home-tuition') {
+                tuitionView.classList.remove('hidden');
+            } else if (viewName === 'resources') {
+                resourcesView.classList.remove('hidden');
+            } else {
+                homeView.classList.remove('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+</body>r
+</html>
